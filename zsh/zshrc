@@ -78,5 +78,4 @@ export PATH="$HOME/.local/bin:$PATH"
 
 
 # Added by Antigravity CLI installer
-export PATH="/Users/iamchris/.local/bin:$PATH"
-export PATH="/Users/iamchris/.local/bin:$PATH"
+export PATH="/Users/chris.grounds/.local/bin:$PATH"
