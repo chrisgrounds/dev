@@ -24,14 +24,13 @@ echo "Detected OS: $OS"
 case "$OS" in
   macos)
     ghostty_dir="$HOME/Library/Application Support/com.mitchellh.ghostty"
-    zed_dir="$HOME/Library/Application Support/Zed"
     ;;
   linux)
     ghostty_dir="$HOME/.config/ghostty"
-    zed_dir="$HOME/.config/zed"
     ;;
 esac
 
+zed_dir="$HOME/.config/zed"
 claude_themes_dir="$HOME/.claude/themes"
 opencode_skills_dir="$HOME/.config/opencode/skills"
 codex_skills_dir="$HOME/.codex/skills"
