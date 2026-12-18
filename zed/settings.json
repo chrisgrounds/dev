@@ -107,7 +107,7 @@
     "light": "Warm Charmed Icons",
     "dark": "Catppuccin Mocha",
   },
-  "ui_font_size": 20.0,
+  "ui_font_size": 16.0,
   "buffer_font_size": 19.0,
   "diagnostics": {
     "inline": {
