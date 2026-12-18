@@ -1,0 +1,5 @@
+{
+  "name": "dev",
+  "owner": { "name": "chrisgrounds" },
+  "plugins": [{ "name": "neon-arcade", "source": "./claude/mods/neon-arcade" }]
+}

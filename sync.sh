@@ -83,3 +83,26 @@ for skill in "$SCRIPT_DIR"/skills/*; do
   install_link "$skill" "$claude_skills_dir/$(basename "$skill")"
   install_link "$skill" "$agy_skills_dir/$(basename "$skill")"
 done
+
+# claude: register this repo as the "dev" plugin marketplace and install the
+# mods it lists. Plugins are read straight from the repo, so after a git pull
+# /reload-plugins or a new session picks up changes without reinstalling.
+if command -v claude >/dev/null 2>&1; then
+  marketplaces="$(claude plugin marketplace list 2>/dev/null || true)"
+  if grep -Eq '(^|[[:space:]])dev$' <<<"$marketplaces"; then
+    echo "Claude marketplace dev already added"
+  elif [ -n "${DRY_RUN:-}" ]; then
+    echo "(dry-run) would add Claude marketplace $SCRIPT_DIR"
+  else
+    claude plugin marketplace add "$SCRIPT_DIR"
+  fi
+
+  plugins="$(claude plugin list 2>/dev/null || true)"
+  if grep -Eq '(^|[[:space:]])neon-arcade@dev$' <<<"$plugins"; then
+    echo "Claude plugin neon-arcade@dev already installed"
+  elif [ -n "${DRY_RUN:-}" ]; then
+    echo "(dry-run) would install Claude plugin neon-arcade@dev"
+  else
+    claude plugin install neon-arcade@dev --scope user
+  fi
+fi
