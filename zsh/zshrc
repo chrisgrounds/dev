@@ -42,9 +42,14 @@ alias pulldev="git checkout develop && git pull origin develop"
 alias contributors="$HOME/.claude/skills/contributors/contributors.py"
 
 sloc() {
-  git ls-files | xargs -n100 wc -l | awk -F ' +|\\.' \
-    '/\./ { sumlines[$NF] += $2 }
-     END { for (ext in sumlines) print sumlines[ext], ext }' | sort -nr
+  git ls-files -z --cached --others --exclude-standard \
+    | xargs -0 -n100 wc -l \
+    | awk '$2 != "total" && $NF ~ /\./ {
+        n = split($NF, parts, ".")
+        sumlines[parts[n]] += $1
+      }
+      END { for (ext in sumlines) print sumlines[ext], ext }' \
+    | sort -nr
 }
 
 . "$HOME/.local/bin/env"
@@ -79,3 +84,6 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Added by Antigravity CLI installer
 export PATH="/Users/chris.grounds/.local/bin:$PATH"
+
+# forge
+export PATH="/Users/chris.grounds/.forge/bin:$PATH"
